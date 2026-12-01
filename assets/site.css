@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #202326;
+  --muted: #50585e;
+  --accent: #426888;
+  --rule: #cdd2d6;
+  --font: "DM Sans", system-ui, sans-serif;
+  --display: clamp(2.75rem, 6vw, 5rem);
+  --section: clamp(1.75rem, 3vw, 2.625rem);
+  --body: 1.0625rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --space: clamp(3rem, 7vw, 6rem);
+  --width: 70rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 var(--body)/1.6 var(--font); color: var(--ink); background: var(--paper); }
+.wrap { width: min(var(--width), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+h1, h2, h3, p, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: var(--display); line-height: 1.04; font-weight: 350; letter-spacing: -.055em; }
+h2 { font-size: var(--section); line-height: 1.12; font-weight: 420; letter-spacing: -.045em; }
+h3, .row-title { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.25; font-weight: 450; letter-spacing: -.03em; }
+p { max-width: 65ch; }
+a { color: var(--accent); text-underline-offset: .23em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; z-index: 2; top: 0; left: var(--gutter); padding: .6rem; background: white; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+header, nav, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 clamp(1rem, 3vw, 2.25rem); }
+header { justify-content: space-between; padding-block: 1rem; }
+header a, .links a { display: inline-flex; align-items: center; min-height: 44px; }
+header a { color: var(--ink); text-decoration: none; }
+header a:hover { text-decoration: underline; }
+.identity { font-size: 1.25rem; letter-spacing: -.035em; }
+.hero, .article-head { padding-top: var(--space); }
+.lead { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.8vw, 1.45rem); max-width: 56ch; line-height: 1.45; }
+.meta { color: var(--muted); font-size: .9375rem; }
+.hero .meta, .article-head .meta { margin-block: .75rem .25rem; }
+.thread { display: block; width: 100%; height: clamp(4rem, 9vw, 9rem); color: var(--accent); overflow: visible; }
+.index { padding-top: 1rem; }
+.row { display: grid; grid-template-columns: minmax(12rem,.85fr) minmax(0,1.25fr); align-items: baseline; gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
+.row-title { width: fit-content; padding-block: .4rem; color: var(--ink); }
+.row:last-child .row-title { color: var(--accent); }
+.section { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.25fr); gap: 2rem; padding-block: var(--space); border-bottom: 1px solid var(--rule); }
+.entry + .entry { border-top: 1px solid var(--rule); padding-top: 1.5rem; margin-top: 1.5rem; }
+.entry .meta { margin: .3rem 0 .7rem; }
+dl { margin-top: 1.5rem; }
+dt { font-weight: 600; }
+dd + dt { margin-top: 1rem; }
+article.reading { max-width: 68ch; margin-inline: auto; padding-bottom: var(--space); }
+.reading section { margin-block: 2.5rem; }
+.reading h2 { margin-bottom: 1rem; }
+.workflow { list-style: none; display: flex; flex-wrap: wrap; padding: 0; gap: 1rem 0; margin-block: 2rem; }
+.workflow li { flex: 1 1 8rem; border-top: 1px solid var(--accent); padding: .65rem 1rem 0 0; position: relative; }
+.workflow li::before { content: ''; position: absolute; top: -4px; left: 0; background: var(--accent); width: 7px; height: 7px; border-radius: 50%; }
+.swatches { display: flex; flex-wrap: wrap; gap: 1.3rem; margin-top: 1rem; }
+.swatches span::before { content: ''; display: block; height: 2rem; background: var(--sample); border: 1px solid var(--rule); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 43rem) {
+  header { align-items: flex-start; flex-direction: column; }
+  .row, .section { grid-template-columns: minmax(0,1fr); }
+  .row { gap: .2rem; }
+  .section { gap: 1.5rem; }
+  .hero, .article-head { padding-top: 2.5rem; }
+}
